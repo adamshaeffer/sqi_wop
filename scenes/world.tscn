@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://ddo3wyrrc1yyu"]
+
+[ext_resource type="Script" uid="uid://bp85y4t8dehej" path="res://scripts/world.gd" id="1_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://b3s77shr03soh" path="res://scenes/player.tscn" id="2_k0juu"]
+[ext_resource type="Script" uid="uid://c2jcjusk4uieq" path="res://scripts/camera_2d.gd" id="3_71j4m"]
+
+[sub_resource type="Gradient" id="Gradient_2q6dc"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875)
+colors = PackedColorArray(0.46253967, 0.94507223, 0.99999946, 1, 0.5286755, 0.95179856, 0.9999995, 1, 0.5948113, 0.95852494, 0.99999964, 1, 0.6609471, 0.9652513, 0.99999976, 1, 0.72708285, 0.9719777, 0.9999998, 1, 0.7932186, 0.9787041, 0.9999999, 1, 0.8593544, 0.9854305, 0.99999994, 1, 0.9254902, 0.99215686, 1, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 8
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_w7c3h"]
+gradient = SubResource("Gradient_2q6dc")
+width = 24
+height = 32
+fill_to = Vector2(0, 1)
+metadata/_snap_count = 16
+
+[node name="world" type="Node2D"]
+script = ExtResource("1_4wyf3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+offset_right = 48.0
+offset_bottom = 64.0
+scale = Vector2(4, 4)
+texture = SubResource("GradientTexture2D_w7c3h")
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_left = 1.0
+offset_right = 41.0
+offset_bottom = 23.0
+
+[node name="tree_container" type="Node2D" parent="."]
+
+[node name="player" parent="." instance=ExtResource("2_k0juu")]
+position = Vector2(96, 72)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(96, 128)
+script = ExtResource("3_71j4m")
